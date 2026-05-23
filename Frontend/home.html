@@ -1,0 +1,612 @@
+<!doctype html>
+
+<html>
+
+<head>
+
+<title>FitsYou Home</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+<style>
+
+body{
+background:#f8f2ef;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-top:30px;
+}
+
+.product{
+background:white;
+padding:15px;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.product:hover{
+transform:translateY(-5px);
+}
+
+.product img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.product h3{
+font-size:18px;
+margin-top:10px;
+min-height:60px;
+}
+
+.product p{
+font-weight:bold;
+font-size:20px;
+color:#8B4A3A;
+}
+
+.product a{
+text-decoration:none;
+color:black;
+}
+
+.category-buttons{
+text-align:center;
+margin-top:30px;
+}
+
+.category-buttons button{
+padding:10px 20px;
+margin:5px;
+border:none;
+background:black;
+color:white;
+border-radius:10px;
+transition:0.3s;
+}
+
+.category-buttons button:hover{
+background:#8B4A3A;
+}
+
+.loading{
+text-align:center;
+font-size:25px;
+margin-top:50px;
+font-weight:bold;
+}
+
+.recommendation-box{
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+margin-top:30px;
+
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+
+}
+
+.recommendation-box h2{
+
+margin-bottom:20px;
+
+font-weight:bold;
+
+color:#8B4A3A;
+
+}
+
+.recommendation-box ul{
+
+padding-left:20px;
+
+}
+
+.recommendation-box li{
+
+font-size:20px;
+
+margin-bottom:10px;
+
+}
+
+@media(max-width:992px){
+
+.product-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:576px){
+
+.product-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="profile">
+
+<div class="logo container">
+Fits <span>You</span>
+
+</div>
+
+<div class="profile-circle">
+
+<a
+href="profilepage.html"
+id="profileInitial"
+style="
+text-decoration:none;
+color:white;
+font-size:22px;
+font-weight:bold;
+">
+
+M
+
+</a>
+
+</div></div>
+
+<section class="hero-banner">
+
+</section>
+    <section class="sites">
+
+        <div class="sites-text">
+            Popular Sites
+        </div>
+
+        <div class="container">
+
+            <div class="owl-carousel logo-slider">
+
+                <div class="logo-item">
+                    <a href="https://www.meesho.com/" target="_blank">
+                        <img src="meesho.png" alt="Meesho">
+                    </a>
+                </div>
+
+                <div class="logo-item">
+                    <a href="https://www.myntra.com/" target="_blank">
+                        <img src="myntra.png" alt="Myntra">
+                    </a>
+                </div>
+
+                <div class="logo-item">
+                    <a href="https://www.amazon.in/" target="_blank">
+                        <img src="amazon.png" alt="Amazon">
+                    </a>
+                </div>
+
+                <div class="logo-item">
+                    <a href="https://www.flipkart.com/" target="_blank">
+                        <img src="flipkart.png" alt="Flipkart">
+                    </a>
+                </div>
+
+                <div class="logo-item">
+                    <a href="https://www.ajio.com/" target="_blank">
+                        <img src="ajio.svg" alt="Ajio">
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- 
+
+<div class="container mt-5">
+
+<div
+class="recommendation-box">
+
+<h2 id="bodyTypeHeading">
+
+</h2>
+
+<h4>
+
+Your Best Suited Clothes Are:
+
+</h4>
+
+<ul id="recommendationList">
+
+</ul>
+
+</div>
+
+<h2 id="userBody"
+style="text-align:center;font-weight:bold;margin-top:40px;">
+</h2>
+
+<div class="category-buttons">
+
+<button onclick="filterProducts('pear')">
+Pear
+</button>
+
+<button onclick="filterProducts('apple')">
+Apple
+</button>
+
+<button onclick="filterProducts('hourglass')">
+Hourglass
+</button>
+
+<button onclick="filterProducts('rectangle')">
+Rectangle
+</button>
+
+<button onclick="filterProducts('inverted-triangle')">
+Inverted Triangle
+</button>
+
+</div>
+
+<div
+class="loading"
+id="loading">
+
+Loading Products...
+
+</div>
+ -->
+<section class="cat-men-woman">
+  <div class="cat"><h2>CATEGORY</h2></div>
+ <div class="container">
+  <div class="row re-directing">
+    <div class="col-md-6">
+      <div class="men-page"><a href="men-home.html">
+   <img class="img-fluid" src="https://img.magnific.com/free-vector/isolated-young-handsome-man-set-different-poses-white-background-illustration_632498-649.jpg?semt=ais_hybrid&w=740&q=80">
+<h3>Mens</h3></a>
+</div>
+    </div> 
+        <div class="col-md-6">
+      <div class="woman-page"><a href="women-home.html">
+   <img class="img-fluid" src="female-main.png">
+<h3>Womens</h3></a>
+</div>
+    </div>
+    
+  </div></div>
+</section>
+<div
+class="product-grid"
+id="productGrid">
+
+</div>
+
+</div>
+
+
+    JQUERY 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- OWL CAROUSEL JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <!-- CAROUSEL SCRIPT -->
+    <script>
+
+        $(document).ready(function(){
+
+            $('.logo-slider').owlCarousel({
+
+                loop:true,
+
+                margin:20,
+
+                nav:false,
+
+                dots:false,
+
+                autoplay:true,
+
+                autoplayTimeout:2000,
+
+                autoplayHoverPause:true,
+
+                responsive:{
+
+                    0:{
+                        items:2
+                    },
+
+                    600:{
+                        items:3
+                    },
+
+                    1000:{
+                        items:5
+                    }
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+<script>
+
+const recommendations = {
+
+    "pear": [
+
+        "A-Line Dresses",
+
+        "V-Neck Tops",
+
+        "Straight Jeans",
+
+        "Off Shoulder Tops",
+
+        "Dark Bottom Wear"
+
+    ],
+
+    "apple": [
+
+        "Empire Waist Dresses",
+
+        "Long Jackets",
+
+        "Straight Pants",
+
+        "V-Neck Outfits",
+
+        "Flowy Tops"
+
+    ],
+
+    "hourglass": [
+
+        "Bodycon Dresses",
+
+        "Wrap Dresses",
+
+        "High Waist Jeans",
+
+        "Fitted Tops",
+
+        "Pencil Skirts"
+
+    ],
+
+    "rectangle": [
+
+        "Layered Tops",
+
+        "Belted Dresses",
+
+        "Skinny Jeans",
+
+        "Peplum Tops",
+
+        "Ruffled Outfits"
+
+    ],
+
+    "inverted-triangle": [
+
+        "Peplum Tops",
+
+        "Wide Leg Pants",
+
+        "Flared Skirts",
+
+        "V-Neck Dresses",
+
+        "Bootcut Jeans"
+
+    ]
+
+};
+
+function convertToINR(price){
+
+    if(!price) return "";
+
+    let number = parseFloat(
+        price.replace(/[^0-9.]/g, "")
+    );
+
+    if(isNaN(number)) return price;
+
+    let inr = number * 83;
+
+    return "₹" + Math.round(inr);
+
+}
+
+async function loadProducts(category = "") {
+
+    const savedBodyType =
+    localStorage.getItem("bodytype");
+
+    let bodyType =
+    category || savedBodyType || "pear";
+
+    bodyType = bodyType
+    .toLowerCase()
+    .replace(" ", "-");
+
+    document.getElementById("userBody").innerHTML =
+
+    "Recommended Products For " +
+
+    bodyType.replace("-", " ") +
+
+    " Body Type";
+
+    document.getElementById("bodyTypeHeading")
+    .innerHTML =
+
+    "Your Body Type Is " +
+
+    bodyType.replace("-", " ");
+
+    const recommendationList =
+    document.getElementById("recommendationList");
+
+    recommendationList.innerHTML = "";
+
+    recommendations[bodyType].forEach(item => {
+
+        recommendationList.innerHTML +=
+
+        `<li>${item}</li>`;
+
+    });
+
+    document.getElementById("loading")
+    .style.display = "block";
+
+    const response = await fetch(
+
+    `http://127.0.0.1:5000/products/${bodyType}`
+
+    );
+
+    const products = await response.json();
+
+    const grid =
+    document.getElementById("productGrid");
+
+    grid.innerHTML = "";
+
+    document.getElementById("loading")
+    .style.display = "none";
+
+    if(products.length === 0){
+
+        grid.innerHTML = `
+
+        <h2 style="
+        text-align:center;
+        width:100%;
+        margin-top:40px;
+        ">
+
+        No Products Found
+
+        </h2>
+
+        `;
+
+        return;
+
+    }
+
+    products.forEach(product => {
+
+        grid.innerHTML += `
+
+        <div class="product">
+
+            <a
+
+            href="${product.link}"
+
+            target="_blank">
+
+                <img
+
+                src="${
+                    product.image ||
+                    'https://via.placeholder.com/300'
+                }"
+
+                >
+
+                <h3>
+
+                ${product.title}
+
+                </h3>
+
+                <p>
+
+                ${convertToINR(product.price)}
+
+                </p>
+
+            </a>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+function filterProducts(category){
+
+    loadProducts(category);
+
+}
+
+loadProducts();
+
+</script>
+<script>
+
+const username = localStorage.getItem("username");
+
+if(username){
+
+    const firstLetter = username.charAt(0).toUpperCase();
+
+    document.getElementById("profileInitial").innerHTML =
+    firstLetter;
+
+}
+
+</script>
+
+</body>
+
+</html>
+

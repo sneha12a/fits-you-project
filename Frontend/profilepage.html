@@ -1,0 +1,343 @@
+<!doctype html>
+<html>
+
+<head>
+
+<title>Profile Page</title>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+
+<style>
+
+.home-btn{
+
+    background-color:#8b4a3a;
+
+    color:white;
+
+    padding:14px 40px;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:18px;
+
+    transition:0.3s ease;
+
+}
+
+.home-btn:hover{
+
+    background-color:#6f372b;
+
+    transform:scale(1.05);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="profile-page">
+
+<div class="profile-logo container">
+Fits <span>You</span>
+</div>
+
+<div class="profile-card-box">
+
+<h1 class="profile-title">My Profile</h1>
+
+<div class="profile-form-grid">
+
+<!-- Name -->
+<div class="profile-form-group">
+<input type="text" id="profileName" class="profile-input" disabled>
+</div>
+
+<!-- Email -->
+<div class="profile-form-group">
+<input type="email" id="profileEmail" class="profile-input" disabled>
+</div>
+
+<!-- Gender -->
+<div class="profile-form-group">
+<select id="gender" class="profile-select">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+
+<!-- DOB -->
+<div class="profile-form-group">
+<input type="date" id="dob" class="profile-input">
+</div>
+
+<!-- Body Type -->
+<div class="profile-form-group">
+<select id="bodytype" class="profile-select">
+<option value="">Select Body Type</option>
+<option>Hourglass</option>
+<option>Pear</option>
+<option>Rectangle</option>
+<option>Inverted Triangle</option>
+<option>Apple</option>
+</select>
+</div>
+
+<div style="text-align:center;">
+<button class="open-btn" onclick="openModal()">
+AI Detection
+</button>
+</div>
+
+<!-- BUTTONS -->
+<div class="profile-form-group profile-btn-wrap">
+
+<button class="profile-btn-save" onclick="saveProfile()">
+Save
+</button>
+
+<button onclick="logoutUser()" class="profile-btn-log-out">
+Logout
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SINGLE HOME BUTTON AT BOTTOM -->
+
+<div style="
+text-align:center;
+margin-top:40px;
+margin-bottom:40px;
+">
+
+<button
+class="home-btn"
+onclick="goHome()">
+
+Home
+
+</button>
+
+</div>
+
+</div>
+
+<!-- MODAL -->
+
+<div id="modal" class="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">&times;</span>
+
+<h2>AI Detection</h2>
+
+<input id="mShoulder" placeholder="Shoulder (inches)">
+<input id="mBust" placeholder="Bust (inches)">
+<input id="mWaist" placeholder="Waist (inches)">
+<input id="mHip" placeholder="Hip (inches)">
+
+<button onclick="detectBody()" class="generated">
+Get Shape
+</button>
+
+<h4 id="aiResult"></h4>
+
+</div>
+
+</div>
+
+<script>
+
+async function loadProfile(){
+
+    const email = localStorage.getItem("useremail");
+
+    const res = await fetch(
+
+        "http://127.0.0.1:5000/get-profile/" + email
+
+    );
+
+    const data = await res.json();
+
+    profileName.value = data.name || "";
+
+    profileEmail.value = data.email || "";
+
+    gender.value = data.gender || "";
+
+    dob.value = data.dob || "";
+
+    bodytype.value = data.bodytype || "";
+
+}
+
+loadProfile();
+
+async function saveProfile(){
+
+    const selectedBodyType = bodytype.value;
+
+    const selectedGender = gender.value;
+
+    const res = await fetch(
+
+    "http://127.0.0.1:5000/update-profile",
+
+    {
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+
+            email:localStorage.getItem("useremail"),
+
+            gender:selectedGender,
+
+            dob:dob.value,
+
+            bodytype:selectedBodyType
+
+        })
+
+    }
+
+    );
+
+    const data = await res.json();
+
+    alert(data.message);
+
+    localStorage.setItem(
+
+        "bodytype",
+
+        selectedBodyType
+
+    );
+
+    localStorage.setItem(
+
+        "gender",
+
+        selectedGender
+
+    );
+
+}
+
+/* MODAL */
+
+function openModal(){
+
+    document.getElementById("modal").style.display="flex";
+
+}
+
+function closeModal(){
+
+    document.getElementById("modal").style.display="none";
+
+}
+
+/* AI DETECTION */
+
+async function detectBody(){
+
+    const res = await fetch(
+
+    "http://127.0.0.1:5000/detect",
+
+    {
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+
+            email: localStorage.getItem("useremail"),
+
+            shoulder:mShoulder.value,
+
+            bust:mBust.value,
+
+            waist:mWaist.value,
+
+            hip:mHip.value
+
+        })
+
+    }
+
+    );
+
+    const data = await res.json();
+
+    document.getElementById("aiResult").innerText =
+
+    "Body Type: " + data.body_type;
+
+    bodytype.value = data.body_type;
+
+    localStorage.setItem(
+
+        "bodytype",
+
+        data.body_type
+
+    );
+
+}
+
+function logoutUser() {
+
+    let confirmLogout = confirm(
+
+        "Are you sure you want to logout?"
+
+    );
+
+    if (confirmLogout) {
+
+        localStorage.clear();
+
+        window.location.href = "index.html";
+
+    }
+
+}
+
+function goHome(){
+
+    window.location.href = "home.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

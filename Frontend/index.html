@@ -1,0 +1,193 @@
+<!doctype html>
+
+<html>
+
+<head>
+
+<title>Login</title>
+
+<meta charset="UTF-8" />
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0" />
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+
+<div class="logo container">
+
+Fits <span>You</span>
+
+</div>
+
+<div class="middle">
+
+<h2>Your Body Deserves It</h2>
+
+</div>
+
+<section>
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-5">
+
+<img
+src="sign.png"
+class="img-fluid">
+
+</div>
+
+<div class="col-md-7">
+
+<div class="login-form">
+
+<h2>Login</h2>
+
+<form onsubmit="login(event)">
+
+<div class="password-container">
+
+<input
+type="email"
+id="email"
+placeholder="Enter your email"
+required>
+
+<input
+type="password"
+id="password"
+placeholder="Enter password"
+required>
+
+</div>
+
+<button
+type="submit"
+class="btn btn-dark btn-epic1 mahi">
+
+<span>Login</span>
+
+<span>Login</span>
+
+</button>
+
+</form>
+
+<p>OR</p>
+
+<button
+
+type="button"
+
+onclick="window.location.href='signup.html'"
+
+class="btn btn-dark btn-epic1 sneha">
+
+<span>Sign Up</span>
+
+<span>Sign Up</span>
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+async function login(event){
+
+event.preventDefault();
+
+const response = await fetch(
+
+"http://127.0.0.1:5000/login",
+
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+email:
+document.getElementById(
+"email"
+).value,
+
+password:
+document.getElementById(
+"password"
+).value
+
+})
+
+}
+
+);
+
+const data = await response.json();
+
+alert(data.message);
+
+if(response.ok){
+
+localStorage.setItem(
+
+"username",
+
+data.name
+
+);
+
+localStorage.setItem(
+
+"useremail",
+
+document.getElementById(
+"email"
+).value
+
+);
+
+localStorage.setItem(
+
+"bodytype",
+
+data.bodytype || ""
+
+);
+
+window.location.href =
+"home.html";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
+
